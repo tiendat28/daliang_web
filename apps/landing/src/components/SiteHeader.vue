@@ -1,6 +1,5 @@
-<!-- Khoi dau trang mau xanh dam: thanh menu + menu dien thoai, roi den phan
-     rieng cua tung trang (hero o trang chu, .page-head o cac trang con) do
-     <slot> nhan vao. Giu dung cau truc .top > .wrap > nav cua ban goc. -->
+<!-- Khoi dau trang: thanh menu + menu dien thoai, roi den phan rieng cua tung trang
+     (hero full-width o trang chu qua slot #banner, hoac .page-head o cac trang con qua <slot>). -->
 <script setup>
 import { ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -57,5 +56,7 @@ watch(() => route.fullPath, () => { menuOpen.value = false })
 
       <slot />
     </div>
+
+    <slot name="banner" />
   </header>
 </template>
